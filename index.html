@@ -239,6 +239,7 @@ body[data-mode="dark"] .quickwin .qk{color:var(--accent)}
       </div>
     </div>
     <button class="nav-back" id="chkBackBtn" type="button">&larr; back</button>
+    <button class="nav-back" id="chkRestartBtn" type="button" style="opacity:.65">Start this check over</button>
   </section>
 
   <section class="screen" id="screen-result">
@@ -503,6 +504,12 @@ document.getElementById('chkNextBtn').addEventListener('click', ()=>{
 });
 document.getElementById('chkBackBtn').addEventListener('click', ()=>{
   if(state.idx>0){ state.idx--; saveState(); renderCheck(); show('screen-check'); }
+});
+document.getElementById('chkRestartBtn').addEventListener('click', ()=>{
+  state = { idx:0, answers:[], started:true };
+  saveState();
+  renderCheck();
+  show('screen-check');
 });
 
 document.getElementById('startBtn').addEventListener('click', ()=>{
